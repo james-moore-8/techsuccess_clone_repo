@@ -80,7 +80,7 @@
     shadow.innerHTML =
       '<style>button{font:inherit;font-weight:600;padding:.5rem 1rem;border-radius:8px;' +
       'border:1px solid #7c3aed;background:#7c3aed;color:#fff;cursor:pointer}</style>' +
-      '<button class="shadow-btn">I live in the Shadow DOM</button>';
+      '<button class="shadow-btn">' + window.t('I live in the Shadow DOM') + '</button>';
     shadow.querySelector('button').addEventListener('click', function () {
       track('Shadow Button Clicked', {});
     });

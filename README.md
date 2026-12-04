@@ -25,6 +25,8 @@ Edit `assets/js/config.js` and replace `YOUR-PENDO-API-KEY`. Until you do, Pendo
 | `assets/css/style.css` | All styling, including light and dark colors |
 | `assets/js/config.js` | Settings: Pendo key, site name |
 | `assets/js/theme.js` | Light/dark toggle |
+| `assets/js/i18n.js` | Language support: remembers English or Spanish and translates the page (see "Languages" below) |
+| `assets/js/lang-es.js` | The Spanish translations (a plain list of English text and its Spanish version) |
 | `assets/js/session.js` | Fake login: saves the user in localStorage |
 | `assets/js/pendo-snippet.js` | Installs Pendo and identifies the saved user |
 | `assets/js/layout.js` | Builds the left nav and top banner on every page |
@@ -64,6 +66,16 @@ Two ways, both playing the scenarios in `assets/js/scenarios.js`:
 - **Unattended runner (`automation/`):** a Node + Playwright script that runs headless browsers from the command line or on a schedule with GitHub Actions. See `automation/README.md`.
 
 Fake visitors are named `sim-...@example.com` so they are easy to filter out of reports.
+
+## Languages
+
+The site is in English by default and also works in **Spanish**. Use the **🌐 Español / 🌐 English** button in the top banner. The choice is saved in localStorage (`ts.lang`), so every page and iframe follows it, and the page reloads when you switch.
+
+How it works: the HTML and scripts stay in English. When the language is Spanish, `i18n.js` swaps each piece of text for its Spanish version from `lang-es.js`, including text that scripts add later (cart, table, chat). Ids, classes and page structure are identical in both languages, so Pendo tagging, guides and the scenarios behave the same. The Activity Simulator and `automation/` use element ids, not text, so they work in either language. (`eyesore.html` is left in English on purpose.)
+
+- **New or changed text:** add a line to `WORDS` in `lang-es.js` with the English text exactly as it appears on the page. If you forget, that text just stays in English.
+- **Text with a changing part** (a number, a name): add a rule to `PATTERNS` in `lang-es.js`.
+- **Add another language:** copy `lang-es.js` to `lang-xx.js`, translate it, load it in the `<head>` before `i18n.js` on each page, and add the code to `LANGUAGES` in `i18n.js`.
 
 ## Common tweaks
 

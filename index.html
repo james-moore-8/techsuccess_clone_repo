@@ -10,10 +10,13 @@
 
   <!-- SCRIPTS THAT MUST LOAD FIRST (order matters!):
        config  -> settings (Pendo key)
+       lang-es + i18n -> the language (English / Spanish) and its translations
        theme   -> applies light/dark before the page paints
        session -> reads/writes the logged-in user
        pendo   -> installs Pendo using the settings + session above -->
   <script src="assets/js/config.js"></script>
+  <script src="assets/js/lang-es.js"></script>
+  <script src="assets/js/i18n.js"></script>
   <script src="assets/js/theme.js"></script>
   <script src="assets/js/session.js"></script>
   <script src="assets/js/pendo-snippet.js"></script>

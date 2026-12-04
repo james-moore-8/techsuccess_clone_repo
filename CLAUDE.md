@@ -17,9 +17,10 @@ A practice site for Pendo Technical Support: pages full of elements to tag, targ
 
 - `index.html` is a single-page app. Each page is a `<section class="page" data-page="NAME">`, and the URL hash picks which one shows (`index.html#tagging`). `app.js` does the switching. `frames.html` is the one real separate page.
 - `assets/js/layout.js` builds the left nav and top banner on every page from the `NAV_ITEMS` list. Add pages there.
-- Script load order matters: `config.js`, then `theme.js`, `session.js` and `pendo-snippet.js` in the `<head>`, then `layout.js`, `about.js`, `app.js` and the page scripts at the bottom of `<body>`.
+- Script load order matters: `config.js`, then `lang-es.js`, `i18n.js`, `theme.js`, `session.js` and `pendo-snippet.js` in the `<head>`, then `layout.js`, `about.js`, `app.js` and the page scripts at the bottom of `<body>`.
 - The pretend login saves a user in localStorage under `ts.session`. Pendo is initialized from it on every page load.
 - The Pendo key lives **only** in `assets/js/config.js`. Don't add other ways to set it.
+- **Languages (English and Spanish).** All HTML and script text is written in English. `i18n.js` translates it at load time using the dictionary in `lang-es.js`, and keeps watching the page so text that scripts add later is translated too. The language is saved in localStorage under `ts.lang`; the 🌐 button in the banner switches it and reloads. Ids, classes and structure never change between languages. Use `window.t('English text')` in a script only when text is built where the page watcher can't see it (a shadow root, or a sentence streamed word by word like the agent reply).
 - `assets/js/scenarios.js` is the single list of simulated visitor actions. Two programs read it: the in-site simulator (`simulator.js`) and the Node and Playwright runner (`automation/run.js`). Keep it free of dependencies so it works in both.
 
 ## Common tasks
@@ -35,6 +36,8 @@ A practice site for Pendo Technical Support: pages full of elements to tag, targ
 2. Use plain CSS selectors. Prefer ids.
 3. Reuse of existing ids matters: **renaming or removing an element id can silently break scenarios.** After changing any id, search `scenarios.js` for it.
 4. If a step needs an element that has to be visible, remember that other pages of the SPA are in the HTML too, hidden. The runners pick the first *visible* match.
+
+**Add or change visible text.** Add the English text and its Spanish version to `WORDS` in `lang-es.js` (the English side must match the page exactly; text split by a tag such as `<code>` is translated piece by piece). Use `PATTERNS` for text with a number or name in it. Untranslated text simply stays in English. If an agent reply should react to a new keyword, add the Spanish word to its regex in `agent.js` too.
 
 **Add styles or colors.** Edit `assets/css/style.css`, and put new colors in the variables at the top for both light and dark.
 
@@ -54,7 +57,8 @@ There's no test framework. Verify changes like this:
    node run.js --serve --scenarios all --visitors 2 --speed fast
    ```
    A healthy run ends with `0 skipped`. Any skipped step means a selector no longer matches something on the page.
-4. Check the browser console for errors. The "No Pendo API key" warning is expected until a key is set.
+4. Switch to Spanish with the 🌐 button and click through what you changed. Look for text left in English.
+5. Check the browser console for errors. The "No Pendo API key" warning is expected until a key is set.
 
 Pendo only loads if a real key is in `config.js`. You can test everything else without one.
 
@@ -64,6 +68,7 @@ Pendo only loads if a real key is in `config.js`. You can test everything else w
 
 - **Stale cached pages.** The browser can keep an old copy of `frames.html` or a script. If a change doesn't show up, hard-reload or fetch with `cache: 'reload'`.
 - **Page reloads during automation.** Logging in, logging out and opening `frames.html` all reload the page. The in-site simulator survives this by saving its progress in `sessionStorage` after every step. Don't break that.
+- **Language switching reloads the page**, like login and logout. Don't translate by editing ids, classes or `data-` attributes; scenarios and Pendo tagging rely on them.
 - **Duplicate ids are intentional** on the Duplicate DOM page (`#dup-save-a` appears twice). Don't "fix" them.
 - **Identical row buttons are intentional** on the Data Table page. They have the same class, no id and no text on purpose.
 - **Fake visitors** are named `sim-...@example.com` so they can be filtered out of reports. Keep that prefix.

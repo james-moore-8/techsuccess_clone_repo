@@ -8,6 +8,7 @@
    page to the menu you edit ONE list (NAV_ITEMS below), not every page.
 
    Also contains:
+   - the light/dark and language buttons
    - the logout button behaviour
    - the "must be logged in" check for non-SPA pages
    ===================================================================== */
@@ -155,6 +156,10 @@
       '<span class="spacer"></span>' +
       '<button class="btn btn-icon btn-small" id="theme-toggle">' +
         (window.currentTheme() === 'dark' ? '☀️ Light' : '🌙 Dark') + '</button>' +
+      // Language button: it shows the language you would SWITCH TO, written
+      // in that language, so it never needs translating (see i18n.js).
+      '<button class="btn btn-icon btn-small" id="lang-toggle" aria-label="Language">' +
+        (window.currentLang() === 'es' ? '🌐 English' : '🌐 Español') + '</button>' +
       who;
   }
 
@@ -170,6 +175,11 @@
   function wireEvents() {
     // Theme toggle (toggleTheme comes from theme.js)
     document.getElementById('theme-toggle').addEventListener('click', window.toggleTheme);
+
+    // Language toggle (setLang comes from i18n.js; it saves the choice and reloads)
+    document.getElementById('lang-toggle').addEventListener('click', function () {
+      window.setLang(window.currentLang() === 'es' ? 'en' : 'es');
+    });
 
     // Hamburger button on small screens
     document.getElementById('menu-btn').addEventListener('click', function () {
