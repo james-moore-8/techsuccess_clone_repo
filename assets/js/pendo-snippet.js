@@ -41,10 +41,15 @@
   // ----- Tell Pendo who this is, using the saved session -----
   var user = window.Session.get();   // null if logged out
 
+  // The site language ('en' or 'es', from i18n.js) goes to Pendo as the
+  // visitor's language, so guide translations match what the visitor sees.
+  var siteLang = window.currentLang ? window.currentLang() : 'en';
+  var pendoLang = siteLang === 'es' ? 'es' : 'en-US';
+
   pendo.initialize({
     visitor: user
-      ? { id: user.username, role: user.role }
-      : {},                                    // empty = anonymous visitor
+      ? { id: user.username, role: user.role, language: pendoLang }
+      : { language: pendoLang },               // no id = anonymous visitor
     account: user
       ? { id: user.account, plan: user.plan }
       : {}
